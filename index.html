@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <!-- Left Branding Section -->
+        <div class="brand-section">
+            <div class="brand-content">
+                <div class="logo">✿</div>
+
+                <h2>Dream Bigger<br>Achieve More</h2>
+
+                <div class="line"></div>
+
+                <p>Your journey begins here...</p>
+            </div>
+
+            <div class="decoration">✿</div>
+        </div>
+
+        <!-- Right Login Section -->
+        <div class="form-section">
+
+            <div class="theme-toggle">
+                <button type="button" id="themeBtn">☾</button>
+            </div>
+
+            <h1>Welcome Back!</h1>
+            <p class="subtitle">Login to continue your journey</p>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox" id="remember">
+                        Remember Me
+                    </label>
+
+                    <a href="#" id="forgotLink">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <p class="signup">
+                Don't have an account?
+                <a href="#" id="signupLink">Sign Up</a>
+            </p>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
