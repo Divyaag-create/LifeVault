@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeVault | Productivity Hub</title>
+
+    <link rel="stylesheet" href="css/planner.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Life<span>Vault</span> 🌿</div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="vault.html">My Vault</a>
+        <a href="planner.html" class="active">Planner</a>
+    </div>
+
+    <div class="profile">
+        <div class="profile-icon">U</div>
+        <span>My Workspace</span>
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- WELCOME HEADER -->
+    <header class="welcome">
+        <div>
+            <p class="eyebrow">YOUR PERSONAL PRODUCTIVITY SPACE ✦</p>
+            <h1 id="greeting">Good day! 🌿</h1>
+            <p class="welcome-text">Make today meaningful, one task at a time.</p>
+            <div class="today-date" id="fullDate"></div>
+        </div>
+
+        <div class="welcome-decoration">
+            <span>✦</span>
+            <span>🌱</span>
+            <span>✧</span>
+        </div>
+    </header>
+
+    <!-- STATISTICS -->
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <div>
+                <p>Total Tasks</p>
+                <h2 id="totalTasks">0</h2>
+                <small>Tasks planned</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✓</div>
+            <div>
+                <p>Completed</p>
+                <h2 id="completedTasks">0</h2>
+                <small>Tasks finished</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div>
+                <p>Pending</p>
+                <h2 id="pendingTasks">0</h2>
+                <small>Still to do</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🎯</div>
+            <div>
+                <p>Productivity</p>
+                <h2 id="productivity">0%</h2>
+                <small>Daily progress</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- DASHBOARD GRID -->
+    <section class="dashboard-grid">
+
+        <!-- TASK MANAGER -->
+        <div class="card task-card">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">STAY PRODUCTIVE</span>
+                    <h2>My Tasks 📋</h2>
+                    <p>Organise your day, your way.</p>
+                </div>
+                <span class="heading-decoration">✦</span>
+            </div>
+
+            <form id="taskForm" class="task-form">
+                <input type="text" id="taskInput" placeholder="Add a new task..." maxlength="100" required>
+
+                <select id="taskCategory">
+                    <option value="Study">Study</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="taskPriority">
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <button type="submit" class="primary-btn">+ Add</button>
+            </form>
+
+            <div class="filter-row">
+                <button class="filter-btn active" data-filter="All">All</button>
+                <button class="filter-btn" data-filter="Pending">Pending</button>
+                <button class="filter-btn" data-filter="Completed">Completed</button>
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+        </div>
+
+        <!-- CALENDAR -->
+        <div class="card calendar-card">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">PLAN AHEAD</span>
+                    <h2>My Calendar 📅</h2>
+                    <p>Choose a date to plan your tasks.</p>
+                </div>
+            </div>
+
+            <div class="calendar-top">
+                <h3 id="monthYear"></h3>
+                <div>
+                    <button id="prevMonth" class="icon-btn" type="button">‹</button>
+                    <button id="nextMonth" class="icon-btn" type="button">›</button>
+                </div>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid"></div>
+
+            <div class="calendar-footer">
+                <span>● Today</span>
+                <span>● Selected date</span>
+            </div>
+
+            <button id="todayBtn" class="outline-btn" type="button">Go to Today</button>
+        </div>
+
+        <!-- WEEKLY SCHEDULE -->
+        <div class="card">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">YOUR WEEK AT A GLANCE</span>
+                    <h2>Weekly Schedule 🗓️</h2>
+                    <p>Plan something meaningful every day.</p>
+                </div>
+            </div>
+
+            <form id="scheduleForm" class="stack-form">
+                <select id="scheduleDay">
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                    <option>Saturday</option>
+                    <option>Sunday</option>
+                </select>
+
+                <input id="scheduleInput" type="text" placeholder="Add an activity..." required maxlength="80">
+                <button class="primary-btn" type="submit">Add Activity</button>
+            </form>
+
+            <div id="scheduleList" class="schedule-list"></div>
+        </div>
+
+        <!-- HABIT TRACKER -->
+        <div class="card">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">BUILD GOOD ROUTINES</span>
+                    <h2>Habit Tracker 🌱</h2>
+                    <p>Small habits create big changes.</p>
+                </div>
+            </div>
+
+            <form id="habitForm" class="inline-form">
+                <input id="habitInput" type="text" placeholder="Add a new habit..." maxlength="50" required>
+                <button class="primary-btn" type="submit">+</button>
+            </form>
+
+            <div id="habitList" class="habit-list"></div>
+        </div>
+
+        <!-- GOALS -->
+        <div class="card">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">DREAM. PLAN. ACHIEVE.</span>
+                    <h2>My Goals 🎯</h2>
+                    <p>Keep your priorities in sight.</p>
+                </div>
+            </div>
+
+            <form id="goalForm" class="stack-form">
+                <input id="goalInput" type="text" placeholder="Write a goal..." maxlength="100" required>
+                <select id="goalType">
+                    <option value="Daily">Daily Goal</option>
+                    <option value="Weekly">Weekly Goal</option>
+                    <option value="Monthly">Monthly Goal</option>
+                </select>
+                <button class="primary-btn" type="submit">Add Goal</button>
+            </form>
+
+            <div id="goalList" class="goal-list"></div>
+        </div>
+
+        <!-- QUICK NOTES -->
+        <div class="card">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">THOUGHTS & IDEAS</span>
+                    <h2>Quick Notes 📝</h2>
+                    <p>Your little space for everything.</p>
+                </div>
+            </div>
+
+            <textarea id="notes" placeholder="Write your thoughts, ideas, reminders or plans..."></textarea>
+            <div class="save-message" id="notesStatus">Your notes are saved automatically.</div>
+        </div>
+
+        <!-- FOCUS TIMER -->
+        <div class="card focus-card">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">TIME TO CONCENTRATE</span>
+                    <h2>Focus Zone ⏰</h2>
+                    <p>Take one task at a time.</p>
+                </div>
+            </div>
+
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <p class="timer-caption" id="timerStatus">Ready for a focused session?</p>
+
+            <div class="timer-buttons">
+                <button id="startTimer" class="primary-btn" type="button">Start</button>
+                <button id="pauseTimer" class="outline-btn" type="button">Pause</button>
+                <button id="resetTimer" class="outline-btn" type="button">Reset</button>
+            </div>
+        </div>
+
+        <!-- REMINDERS -->
+        <div class="card">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">DON'T FORGET</span>
+                    <h2>Reminders 🔔</h2>
+                    <p>Keep important dates organised.</p>
+                </div>
+            </div>
+
+            <form id="reminderForm" class="stack-form">
+                <input id="reminderInput" type="text" placeholder="Reminder title..." maxlength="80" required>
+                <input id="reminderDate" type="date" required>
+                <button class="primary-btn" type="submit">Add Reminder</button>
+            </form>
+
+            <div id="reminderList" class="reminder-list"></div>
+        </div>
+
+        <!-- QUOTE -->
+        <div class="quote-card">
+            <div class="quote-symbol">“</div>
+            <span class="section-label">A LITTLE DAILY INSPIRATION</span>
+            <h2 id="quoteText">Great things are done by a series of small things brought together.</h2>
+            <p id="quoteAuthor">— Vincent van Gogh</p>
+            <button id="newQuote" type="button">New Inspiration ✨</button>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    <div class="footer-logo">LifeVault 🌿</div>
+    <p>Organise Your Life. Secure Your Dreams.</p>
+    <small>© 2026 LifeVault | Your personal productivity space</small>
+</footer>
+
+<script src="js/planner.js"></script>
+</body>
+</html>
