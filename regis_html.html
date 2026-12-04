@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearnVault – Create your account</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <div class="brand">LearnVault</div>
+  <div><a href="#">Home</a><a href="#">My Courses</a><a href="#">Practice</a><a href="#" class="reg">Register</a></div>
+</nav>
+
+<main>
+  <section class="intro">
+    <h1>Every goal, course and certificate in one place.</h1>
+    <p>Create your account to plan what you want to learn, track progress and keep your coding practice on schedule.</p>
+    <ul class="feats">
+      <li><b>Learning goals</b><span>Set targets and see how close you are.</span></li>
+      <li><b>Courses and progress</b><span>Log lessons and watch your completion grow.</span></li>
+      <li><b>Coding practice and certifications</b><span>Stay consistent and track exam dates.</span></li>
+    </ul>
+  </section>
+
+  <section class="card" id="card">
+    <form id="form" novalidate>
+      <div class="bar"><i id="fill"></i></div>
+      <div class="pct" id="pct">0% complete</div>
+      <h2>Create your account</h2>
+      <p class="sub">It takes about a minute.</p>
+
+      <div class="photo">
+        <div class="avatar" id="avatar" tabindex="0" role="button" aria-label="Upload profile photo">Add photo</div>
+        <div><b>Profile photo</b><small>JPG or PNG, up to 2 MB</small>
+          <button type="button" class="pw-link" id="rm" hidden style="background:none;border:0;color:var(--ink);padding:0;cursor:pointer;text-decoration:underline;font:inherit;font-size:.85rem">Remove photo</button></div>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+      <div class="msg" id="photoMsg" style="margin:-14px 0 14px"></div>
+
+      <div class="row">
+        <div class="f" data-f="name"><label for="name">Full name</label><input type="text" id="name" autocomplete="name"><div class="msg"></div></div>
+        <div class="f" data-f="email"><label for="email">Email</label><input type="email" id="email" autocomplete="email"><div class="msg"></div></div>
+      </div>
+
+      <div class="f" data-f="pw"><label for="pw">Password</label>
+        <div class="pw"><input type="password" id="pw" autocomplete="new-password"><button type="button" id="show">Show</button></div>
+        <div class="meter" id="meter"><i></i><i></i><i></i><i></i></div><div class="msg"></div></div>
+
+      <div class="row">
+        <div class="f" data-f="goal"><label for="goal">Main learning goal</label>
+          <select id="goal"><option value="">Choose one</option><option>Get a developer job</option><option>Earn a certification</option><option>Build a project</option><option>Learn AI and data skills</option><option>Improve my current skills</option></select><div class="msg"></div></div>
+        <div class="f"><label for="level">Experience level</label>
+          <select id="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+      </div>
+
+      <div class="f" data-f="focus"><span class="lbl">What do you want to track?</span>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="focus" value="Learning goals"><span>Learning goals</span></label>
+          <label class="chip"><input type="checkbox" name="focus" value="Courses"><span>Courses</span></label>
+          <label class="chip"><input type="checkbox" name="focus" value="Progress"><span>Progress</span></label>
+          <label class="chip"><input type="checkbox" name="focus" value="Coding practice"><span>Coding practice</span></label>
+          <label class="chip"><input type="checkbox" name="focus" value="Certifications"><span>Certifications</span></label>
+        </div><div class="msg"></div></div>
+
+      <div class="f" id="certWrap" hidden><label for="cert">Target certification</label>
+        <input type="text" id="cert" placeholder="e.g. AWS Cloud Practitioner"></div>
+
+      <div class="f"><span class="lbl">Weekly study time</span>
+        <div class="hrs"><input type="range" id="hrs" min="1" max="30" value="8" aria-label="Hours per week"><output id="hrsOut">8 hrs</output></div></div>
+
+      <div class="f" data-f="terms"><label class="terms"><input type="checkbox" id="terms"><span>I agree to the terms and privacy policy.</span></label><div class="msg"></div></div>
+
+      <button class="btn" type="submit">Create account</button>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <div class="avatar" id="dAvatar"></div>
+      <h2 id="dName"></h2>
+      <p class="sub" id="dGoal"></p>
+      <div class="tags" id="dTags"></div>
+      <div class="stats">
+        <div><b id="sHrs">0</b><span>Hours per week</span></div>
+        <div><b id="sTrack">0</b><span>Areas tracked</span></div>
+        <div><b id="sLvl">–</b><span>Level</span></div>
+      </div>
+      <button class="btn alt" id="again" type="button">Register another account</button>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
